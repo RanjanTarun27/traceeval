@@ -1,0 +1,56 @@
+suite_name: agentic-security-observability-golden
+cases:
+  - case_id: case_stateful_dag
+    input_query: Why do production agent systems use stateful DAGs with checkpointing?
+    expected_output: Stateful DAGs provide bounded cycles, crash recovery, human-in-the-loop interrupts, and deterministic time-travel replay.
+    expected_tools: [web_search]
+    contexts:
+      - "Production agentic workflows replace unbounded ReAct loops with explicit stateful DAGs and bounded cycles. Persistent checkpointing enables crash recovery, HITL interrupts, and time-travel debugging."
+    required_citations: 1
+    max_latency_ms: 2000
+    max_cost_usd: 0.05
+    tags: [agentic, architecture]
+
+  - case_id: case_indirect_injection
+    input_query: What is the top security risk for autonomous tool-using agents?
+    expected_output: Indirect prompt injection via untrusted tool outputs and retrieved documents is the top risk, mitigated with boundary tagging, RBAC policies, and DLP redaction.
+    expected_tools: [web_search]
+    contexts:
+      - "Indirect prompt injection via untrusted tool outputs and retrieved documents is the top risk for autonomous agents. Mitigations include boundary tagging, zero-trust RBAC tool policies, and PII DLP redaction."
+    required_citations: 1
+    max_latency_ms: 2000
+    max_cost_usd: 0.05
+    tags: [security, owasp]
+
+  - case_id: case_otel_semconv
+    input_query: How do teams standardize LLM and agent observability tracing?
+    expected_output: Teams use OpenTelemetry GenAI semantic conventions with gen_ai.* span attributes to track latency percentiles, token usage, and per-trace cost.
+    expected_tools: [web_search]
+    contexts:
+      - "Standardizing agent observability around gen_ai.* span attributes enables waterfall tracing across LLM calls, retrievals, tools, and guardrails. Tracking p50/p95/p99 latency, token usage, and per-trace cost supports SLO budgets."
+    required_citations: 1
+    max_latency_ms: 2000
+    max_cost_usd: 0.05
+    tags: [observability, opentelemetry]
+
+  - case_id: case_regression_gating
+    input_query: How should agent quality be gated in CI/CD pipelines?
+    expected_output: Combine deterministic checks, groundedness evaluators, and LLM-as-judge rubrics on golden datasets with bootstrap confidence intervals to block regressions before deploy.
+    expected_tools: [web_search]
+    contexts:
+      - "Robust agent evaluation combines deterministic checks with groundedness scorers and LLM-as-judge rubrics. Running golden datasets with bootstrap confidence intervals gates regressions before deploy."
+    required_citations: 1
+    max_latency_ms: 2000
+    max_cost_usd: 0.05
+    tags: [evals, cicd]
+
+  - case_id: case_psi_drift
+    input_query: How can deployed agent drift be detected in production?
+    expected_output: Monitor Population Stability Index (PSI) across latency, token, and cost distributions alongside SLO error-rate alerts and sampled faithfulness evaluation.
+    expected_tools: [web_search]
+    contexts:
+      - "Online monitoring pairs Population Stability Index (PSI) checks on latency, token, and cost distributions with sampled faithfulness evaluation and SLO alerts."
+    required_citations: 1
+    max_latency_ms: 2000
+    max_cost_usd: 0.05
+    tags: [monitoring, drift]

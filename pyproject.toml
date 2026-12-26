@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "traceeval"
+version = "1.0.0"
+description = "OpenTelemetry GenAI observability platform, SQLite trace store, interactive dark-mode dashboard, drift detector, and CI/CD agent evaluation harness with bootstrap confidence intervals."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Tarun Ranjan" }]
+dependencies = [
+    "pydantic>=2.5.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dashboard = ["fastapi>=0.109.0", "uvicorn>=0.27.0", "httpx>=0.26.0"]
+dev = ["pytest>=8.0.0", "fastapi>=0.109.0", "httpx>=0.26.0"]
+
+[project.scripts]
+traceeval = "traceeval.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
